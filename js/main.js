@@ -37,3 +37,4 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(parallax);
 }, { passive: true });
 parallax();
+
