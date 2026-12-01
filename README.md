@@ -2,6 +2,10 @@
 
 A study copy of a Figma website mockup with a fictional brand. Not a real company, app or store.
 
+## Live Site
+
+https://717ann.github.io/maket/
+
 ## Features
 
 - Desktop layout based on the 1440px mockup
