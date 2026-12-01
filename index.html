@@ -1,76 +1,199 @@
-<!DOCTYPE html>
-<html lang="uk">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smilely — Gift More Smiles</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Givingli — Gift More Smiles</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/icons/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Givingli">
+  <meta name="theme-color" content="#fcfaf4">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-<nav class="nav">
-  <a class="logo" href="#top">✦ Smilely</a>
-  <ul>
-    <li><a href="#features">Можливості</a></li>
-    <li><a href="#download">Завантажити</a></li>
-    <li><a href="#contact">Контакти</a></li>
-  </ul>
-</nav>
+  <header class="header">
+    <a class="logo" href="#top" aria-label="Givingli"><svg class="logo__icon" width="97.16" height="21.76" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-logo"></use></svg></a>
+    <nav class="nav">
+      <a class="nav__link" href="#features">About us</a>
+      <a class="btn btn--dark btn--nav" href="#download">Start Gifting</a>
+    </nav>
+  </header>
 
-<header class="hero" id="top">
-  <div class="emojis">🎁 💌 🎉</div>
-  <h1>Gift More<br>Smiles</h1>
-  <p>Надсилайте листівки й подарунки друзям та рідним за кілька кліків.</p>
-  <a class="btn" href="#features">Дізнатися більше</a>
-</header>
+  <main id="top">
+    <section class="hero">
+      <div class="stage">
+        <div class="stickers" aria-hidden="true">
+        <div class="sticker abs" style="--x:298;--y:38;--w:127;--d:0.00s">
+          <img src="assets/img/sticker-balloons.webp" width="127" height="167" alt="">
+        </div>
+        <div class="sticker abs" style="--x:-65;--y:311;--w:141;--d:0.13s">
+          <img src="assets/img/sticker-flowers.webp" width="141" height="188" alt="">
+        </div>
+        <div class="sticker abs" style="--x:112;--y:604;--w:166;--d:0.26s">
+          <img src="assets/img/sticker-heart.webp" width="166" height="174" alt="">
+        </div>
+        <div class="sticker abs" style="--x:964;--y:32;--w:164;--d:0.39s">
+          <img src="assets/img/sticker-love.webp" width="164" height="152" alt="">
+        </div>
+        <div class="sticker abs" style="--x:1316;--y:111;--w:67;--d:0.52s">
+          <img src="assets/img/sticker-star.webp" width="67" height="73" alt="">
+        </div>
+        <div class="sticker abs" style="--x:1277;--y:283;--w:118;--d:0.65s">
+          <img src="assets/img/sticker-smile.webp" width="118" height="122" alt="">
+        </div>
+        <div class="sticker abs" style="--x:1086;--y:590;--w:167;--d:0.78s">
+          <img src="assets/img/sticker-cake.webp" width="167" height="201" alt="">
+        </div>
+        <div class="sticker abs" style="--x:318;--y:363;--w:127;--d:0.91s">
+          <img src="assets/img/sticker-hat.webp" width="127" height="177" alt="">
+        </div>
+        <div class="sticker abs" style="--x:1049;--y:326;--w:206;--d:1.04s">
+          <img src="assets/img/sticker-birthday.webp" width="206" height="136" alt="">
+        </div>
+        </div>
+        <div class="badge abs intro" style="--x:671.4;--y:166;--w:97.15;--d:.05s" role="img" aria-label="Apple Editors’ Choice"><svg class="icon" width="97.15" height="29.59" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-badge"></use></svg></div>
+        <h1 class="hero__title intro" style="--d:.15s">Gift<br>More<br>Smiles</h1>
+        <a class="btn btn--dark hero__btn intro" style="--d:.3s" href="#download">Send a Givingli</a>
+        <div class="hero__media">
+          <img class="abs hero__phone intro" src="assets/img/phone-editor.webp" width="480" height="1074" alt="Редактор листівки в застосунку Givingli" style="--x:481;--y:669;--w:480;--d:.4s">
+          <img class="abs hero__card hero__card--1 reveal" src="assets/img/card-merry.webp" width="268" height="393" alt="Святкова листівка Merry" style="--x:983;--y:844;--w:268;" loading="lazy">
+          <img class="abs hero__card hero__card--2 reveal" src="assets/img/card-love.webp" width="241" height="393" alt="Весільна листівка" style="--x:1380;--y:844;--w:241;--d:.15s" loading="lazy">
+        </div>
+      </div>
+    </section>
 
-<section class="features" id="features">
-  <h2>Explore endless possibilities</h2>
-  <div class="grid">
-    <div class="card c1"><h3>Customization</h3><p>Додавайте фото, текст і наліпки до листівки.</p></div>
-    <div class="card c2"><h3>Scheduling</h3><p>Плануйте надсилання подарунків заздалегідь.</p></div>
-    <div class="card c3"><h3>Wallet</h3><p>Усі подарункові картки в одному місці.</p></div>
-    <div class="card c4"><h3>Reminders</h3><p>Ніколи не пропускайте важливі дати.</p></div>
-  </div>
-</section>
+    <section class="features" id="features">
+      <h2 class="features__title reveal">Explore endless <br>possibilities.</h2>
+      <div class="bento">
+        <article class="card card--custom reveal">
+          <img class="card__art" src="assets/img/art-custom.webp" width="373" height="390" alt="Приклади листівок і панель інструментів" style="--x:-28.2;--y:92.1;--w:373;" loading="lazy">
+          <div class="card__body">
+            <h3 class="card__title">Customization</h3>
+            <p class="card__text">Use a pre-designed template or <br>personalize with video, stickers, <br>fonts, and more</p>
+          </div>
+        </article>
+        <article class="card card--schedule reveal">
+          <img class="card__art" src="assets/img/art-schedule.webp" width="378" height="322" alt="Вибір дати відправлення листівки" style="--x:182.2;--y:-41.9;--w:378;" loading="lazy">
+          <div class="card__body">
+            <h3 class="card__title">Scheduling</h3>
+            <p class="card__text">Schedule all your cards and gifts <br>now and we’ll send them later</p>
+          </div>
+        </article>
+        <article class="card card--wallet reveal">
+          <img class="card__art" src="assets/img/art-wallet.webp" width="234" height="179" alt="Картки в гаманці" style="--x:12.2;--y:-4;--w:234;" loading="lazy">
+          <div class="card__body">
+            <h3 class="card__title">Wallet</h3>
+            <p class="card__text">Access all your gifts and <br>save up your Givingli Cash</p>
+          </div>
+        </article>
+        <article class="card card--inbox reveal">
+          <img class="card__art" src="assets/img/art-inbox.webp" width="235" height="131" alt="Список повідомлень" style="--x:11.7;--y:129;--w:235;" loading="lazy">
+          <div class="card__body">
+            <h3 class="card__title">Inbox</h3>
+            <p class="card__text">Track your gifts, group <br>chats, and sent cards</p>
+          </div>
+        </article>
+        <article class="card card--gifts reveal">
+          <img class="card__art" src="assets/img/art-gifts.webp" width="441" height="260" alt="Подарункові картки різних магазинів" style="--x:188.8;--y:-0.1;--w:441;" loading="lazy">
+          <div class="card__body">
+            <h3 class="card__title">Send Gifts</h3>
+            <p class="card__text">Send as a group with <br>friends or individually</p>
+          </div>
+        </article>
+        <article class="card card--reminders reveal">
+          <img class="card__art" src="assets/img/art-reminders.webp" width="233" height="131" alt="Нагадування про день народження" style="--x:25.7;--y:128.9;--w:233;" loading="lazy">
+          <div class="card__body">
+            <h3 class="card__title">Reminders</h3>
+            <p class="card__text">Never miss a birthday or <br>special occasion again</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<section class="cta" id="download">
-  <div class="cta-box">
-    <h2>Ready to start giving?</h2>
-    <a class="btn light" href="mailto:smilely.example?subject=Хочу%20спробувати%20Smilely">Get Smilely</a>
-  </div>
-</section>
+    <section class="cash">
+      <div class="stage">
+      <div class="photo abs" style="--x:905;--y:-39;--w:130;--speed:0.1">
+        <img class="" src="assets/img/photo-sephora.webp" width="130" height="130" alt="" style="--x:0;--y:0;--w:130;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:95;--y:126;--w:195;--speed:0.06">
+        <img class="" src="assets/img/photo-gift.webp" width="195" height="195" alt="" style="--x:0;--y:0;--w:195;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:1157;--y:135;--w:235;--speed:0.04">
+        <img class="" src="assets/img/photo-target.webp" width="235" height="312" alt="" style="--x:0;--y:0;--w:235;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:-46;--y:366;--w:130;--speed:0.12">
+        <img class="" src="assets/img/photo-basket.webp" width="130" height="130" alt="" style="--x:0;--y:0;--w:130;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:1117;--y:467;--w:130;--speed:0.09">
+        <img class="" src="assets/img/photo-camera.webp" width="130" height="130" alt="" style="--x:0;--y:0;--w:130;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:166;--y:550;--w:195;--speed:0.05">
+        <img class="" src="assets/img/photo-amazon.webp" width="195" height="195" alt="" style="--x:0;--y:0;--w:195;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:530;--y:723;--w:130;--speed:0.11">
+        <img class="" src="assets/img/photo-card.webp" width="130" height="130" alt="" style="--x:0;--y:0;--w:130;" loading="lazy">
+      </div>
+      <div class="photo abs" style="--x:1320;--y:659;--w:195;--speed:0.07">
+        <img class="" src="assets/img/photo-boxes.webp" width="195" height="195" alt="" style="--x:0;--y:0;--w:195;" loading="lazy">
+      </div>
+        <div class="cash__body reveal">
+          <h2 class="cash__title">Givingli <br>Cash</h2>
+          <p class="cash__text">No more gift returns. Ever. Givingli Cash <br>gives your friends and family the ability <br>to choose and swap anything in the gift <br>store.</p>
+        </div>
+      </div>
+    </section>
 
-<footer id="contact">
-  <div class="foot">
-    <div class="fcard">
-      <h2>Every moment matters.</h2>
-      <strong>✦ Smilely</strong>
-    </div>
+    <section class="wallet">
+      <div class="stage">
+        <h2 class="wallet__title reveal">Givingli <br>Cash</h2>
+        <img class="abs wallet__phone reveal" src="assets/img/phone-cash.webp" width="372" height="843" alt="Екран поповнення Givingli Cash" style="--x:535;--y:336;--w:372;" loading="lazy">
+        <p class="wallet__text reveal">No more gift returns. Ever. Givingli Cash <br>gives your friends and family the ability <br>to choose and swap anything in the gift <br>store.</p>
+      </div>
+    </section>
 
-    <div class="fcard">
-      <h4>Support</h4>
-      <small>Є запитання? Напишіть нам:</small>
-      <a class="mail" href="mailto:plug1dimer@gmail.com">plug1dimer@gmail.com</a>
-    </div>
+    <section class="cta" id="download">
+      <div class="cta__frame">
+        <div class="cta__box reveal">
+          <img class="cta__bg" src="assets/img/cta-photo.webp" width="1102" height="648" alt="Рука тримає подарункову картку Amazon" loading="lazy">
+          <h2 class="cta__title">Ready to <br>start giving?</h2>
+          <a class="btn btn--light cta__btn" href="#">Get Givingli</a>
+          <a class="qr" href="#">
+            <img src="assets/img/qr.webp" width="97" height="97" alt="QR-код" loading="lazy">
+            <span>Download on <br>the App Store</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <div class="fcard">
-      <h4>Social</h4>
-      <div class="social">
-        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:currentColor;stroke:none"/></svg>
-        </a>
-        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 24 24"><path d="M13.500 22v-8h2.700l.4-3.200h-3.100V8.800c0-.9.300-1.500 1.600-1.500h1.700V4.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.400H7.700V14h2.700v8h3.100z"/></svg>
-        </a>
-        <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X">
-          <svg viewBox="0 0 24 24"><path d="M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.400L5.300 21H2.200l7.300-8.300L2 3h6.400l4.400 5.800L17.800 3zm-1.100 16.200h1.700L7.400 4.700H5.600l11.100 14.500z"/></svg>
-        </a>
+  <footer class="footer">
+    <img class="footer__rings" src="assets/img/footer-rings.svg" width="1008" height="714" alt="">
+    <div class="footer__grid">
+      <div class="panel panel--brand reveal">
+        <p class="panel__slogan">Every <br>moment <br>matters.</p>
+        <svg class="panel__logo" width="129.58" height="29" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-wordmark"></use></svg>
+      </div>
+      <div class="panel panel--support reveal" style="--d:.1s">
+        <h2 class="panel__title">Support</h2>
+        <p class="panel__p panel__p--1">Have questions? <a href="#">Get in touch</a> or check out <br>our <a href="#">Help Center</a>.</p>
+      </div>
+      <div class="panel panel--legal reveal" style="--d:.15s">
+        <a href="#">Terms of use</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="panel panel--social reveal" style="--d:.2s">
+        <h2 class="panel__title">Social</h2>
+        <a class="social social--ig" href="https://www.instagram.com" aria-label="Instagram"><svg class="icon" width="43.16" height="43.17" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-instagram"></use></svg></a>
+        <a class="social social--fb" href="https://www.facebook.com" aria-label="Facebook"><svg class="icon" width="51.79" height="51.49" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-facebook"></use></svg></a>
+        <a class="social social--x" href="https://x.com" aria-label="X"><svg class="icon" width="34.92" height="31.57" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-x"></use></svg></a>
       </div>
     </div>
-  </div>
-  <p class="copy">© 2026 Smilely. All rights reserved.</p>
-</footer>
-
+    <p class="footer__by">WEBSITE BY DIEGO</p>
+  </footer>
 </body>
 </html>

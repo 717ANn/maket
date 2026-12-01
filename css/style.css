@@ -1,0 +1,290 @@
+/* =========================================================
+   Givingli — макет 1440px
+   1. Змінні та база      5. Cash
+   2. Кнопки й іконки     6. CTA
+   3. Header, Hero        7. Footer
+   4. Картки (bento)      8. Анімації та адаптив
+   ========================================================= */
+
+/* 1. Змінні та база */
+@font-face { font-family: "InterLocal"; font-weight: 400; font-display: swap; src: url("../assets/fonts/Inter-Regular.otf") format("opentype"); }
+@font-face { font-family: "InterLocal"; font-weight: 500; font-display: swap; src: url("../assets/fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "InterLocal"; font-weight: 700; font-display: swap; src: url("../assets/fonts/Inter-Bold.otf") format("opentype"); }
+
+:root {
+  --cream: #fcfaf4;
+  --dark: #333333;
+  --lilac: #c4b0e8;
+  --blue: #bccddc;
+  --plum: #501e5f;
+  --panel: #fcfcfc;
+  --radius: 25.92px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--blue);
+  color: var(--dark);
+  font-family: "InterLocal", "Inter", system-ui, sans-serif;
+  font-size: 13.55px;
+  font-weight: 500;
+  line-height: 18.85px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+img { display: block; max-width: none; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #6b8cff; outline-offset: 3px; }
+
+/* Полотно 1440px по центру; --x / --y — координати з макета */
+.stage { position: relative; width: 1440px; height: 100%; left: 50%; margin-left: -720px; }
+.abs { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); width: calc(var(--w) * 1px); }
+
+/* 2. Кнопки та іконки */
+.icon, .logo__icon, .panel__logo { display: block; fill: currentColor; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 43.73px; border-radius: 22px; font-weight: 500; white-space: nowrap;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgb(0 0 0 / .18); }
+.btn:active { transform: translateY(0); }
+.btn--dark { background: var(--dark); color: var(--cream); }
+.btn--light { background: #fff; color: var(--dark); }
+
+/* 3. Header та Hero */
+.header { position: absolute; z-index: 10; inset: 0 0 auto; height: 83px; }
+.btn--dark, .btn--light { padding-top: 1.5px; }
+.logo { position: absolute; left: 32.4px; top: 27.44px; }
+.nav__link { position: absolute; right: 204.4px; top: 31.9px; line-height: 19px; opacity: .8; transition: opacity .2s; }
+.nav__link:hover { opacity: 1; }
+.btn--nav { position: absolute; right: 32.4px; top: 19.4px; width: 145.4px; font-size: 13.9px; }
+
+.hero { height: 1650px; background: var(--cream); }
+.hero__title { position: absolute; top: 211.0px; left: 0; width: 100%; text-align: center; font-size: 71.5px; line-height: 69.8px; font-weight: 700; }
+.hero__btn { position: absolute; top: 438.3px; left: 638.8px; width: 162.4px; }
+.sticker { animation: pop .8s var(--ease) var(--d) both; transition: scale .3s var(--ease), rotate .3s var(--ease); }
+.sticker:hover { scale: 1.08; rotate: 5deg; }
+.sticker img { animation: float 5s ease-in-out calc(var(--d) + .8s) infinite alternate; }
+.sticker:nth-child(even) img { animation-duration: 6.5s; animation-direction: alternate-reverse; }
+
+/* 4. Features (bento) */
+.features { position: relative; height: 1239px; padding-top: 99px; background: var(--cream); }
+.features__title { height: 207.9px; padding-top: 0; text-align: center; font-size: 59.4px; line-height: 64.6px; }
+.bento {
+  display: grid; justify-content: center; gap: 25.9px;
+  grid-template-columns: 344.7px 258.6px 258.6px;
+  grid-template-rows: repeat(3, 259.2px);
+  grid-template-areas: "custom schedule schedule" "custom wallet inbox" "gifts gifts reminders";
+  /* ліва межа сітки в макеті — 263.2px */
+  position: relative; left: .15px;
+}
+.card { position: relative; border-radius: 32.4px; }
+.card__art { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); width: calc(var(--w) * 1px); transition: translate .35s var(--ease); }
+.card:hover .card__art { translate: 0 -6px; }
+.card--gifts, .card--reminders, .card--inbox { overflow: hidden; }
+.card--gifts:hover .card__art, .card--reminders:hover .card__art, .card--inbox:hover .card__art { translate: 0; scale: 1; }
+.card__body { position: absolute; z-index: 1; left: 26px; }
+.card__title { font-size: 24.2px; line-height: 29px; }
+.card__text { position: absolute; left: -.6px; width: max-content; }
+.card--custom   { grid-area: custom;   background: #c3b2e7; color: #52225e; }
+.card--schedule { grid-area: schedule; background: #f682a5; color: #52225e; }
+.card--wallet   { grid-area: wallet;   background: #c9da8f; color: #1c471f; }
+.card--inbox    { grid-area: inbox;    background: #fedf6f; color: #4a411e; }
+.card--gifts    { grid-area: gifts;    background: #f9a474; color: #582614; }
+.card--reminders{ grid-area: reminders;background: #b8cedc; color: #184363; }
+.card--custom .card__body    { top: 24.9px; left: 26.1px; }
+.card--custom .card__text    { top: 437.3px; }
+.card--schedule .card__body  { top: 153.2px; left: 25.8px; }
+.card--schedule .card__text  { top: 43.7px; left: .1px; }
+.card--wallet .card__body    { top: 152.7px; left: 25.9px; }
+.card--wallet .card__text    { top: 43.2px; left: 0; }
+.card--inbox .card__body     { top: 25.3px; left: 25.9px; }
+.card--inbox .card__text     { top: 42.6px; left: 0; }
+.card--gifts .card__body     { top: 153.6px; left: 25.8px; }
+.card--gifts .card__text     { top: 42.5px; left: -.3px; }
+.card--reminders .card__body { top: 24.7px; left: 25.9px; }
+.card--reminders .card__text { top: 43.1px; left: -.5px; }
+
+/* 5. Cash (лілова та темна секції) */
+.cash { position: relative; z-index: 2; height: 815px; background: var(--lilac); }
+.photo { transform: translate3d(0, var(--shift, 0px), 0); }
+.photo img { width: 100%; transition: scale .35s var(--ease), rotate .35s var(--ease); }
+.photo img:hover { scale: 1.06; rotate: -3deg; }
+.cash__body { position: absolute; inset: 0 0 auto; text-align: center; color: var(--plum); }
+.cash__title, .wallet__title { position: absolute; left: 0; width: 100%; text-align: center; font-size: 60.2px; line-height: 64.4px; }
+.cash__title { top: 247.2px; }
+.cash__text, .wallet__text { position: absolute; left: 0; width: 100%; text-align: center; font-size: 18.14px; line-height: 25.4px; font-weight: 500; }
+.cash__text { top: 389.5px; }
+
+.wallet { position: relative; height: 1250px; background: var(--dark); color: #fff; }
+.wallet__title { top: 168.2px; }
+.wallet__text { top: 988.4px; z-index: 1; }
+
+/* 6. CTA */
+.cta { height: 772px; padding-top: 124px; background: var(--blue); }
+.cta__frame { width: 1101.6px; height: 648px; margin-inline: auto; position: relative; left: -.0px; }
+.cta__box { position: relative; width: 1101.6px; height: 648px; color: #fff; }
+.cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cta__title { position: absolute; left: 43.9px; top: 45.2px; font-size: 60.4px; line-height: 64.6px; }
+.cta__btn { position: absolute; left: 45.4px; top: 207.4px; width: 140.8px; }
+.qr {
+  position: absolute; left: 959.1px; top: 450.7px; width: 116.6px; height: 171.4px;
+  background: #fff; color: var(--dark); border-radius: 12.96px; text-align: center; line-height: 15.7px;
+  transition: scale .25s var(--ease);
+}
+.qr:hover { scale: 1.07; }
+.qr img { outline: 1px solid #ddd; position: absolute; left: 9.7px; top: 9.7px; width: 97.2px; height: 97.2px; }
+.qr span { position: absolute; left: 0; width: 100%; top: 121.9px; }
+
+/* 7. Footer */
+.footer { position: relative; height: 829px; overflow: hidden; background: var(--blue); }
+.footer__rings { position: absolute; left: calc(50% - 504px); top: 115px; }
+.footer__grid { position: absolute; left: calc(50% - 550.8px); top: 242.1px; width: 1101.6px; height: 364.3px; }
+.panel { position: absolute; background: var(--panel); border-radius: var(--radius); }
+.panel a { transition: opacity .2s; }
+.panel a:hover { opacity: .6; }
+.panel--brand   { left: 0;       top: 0;       width: 437.4px; height: 364.3px; }
+.panel--support { left: 463.3px; top: 0;       width: 437.4px; height: 225.6px; }
+.panel--legal   { left: 463.3px; top: 251.5px; width: 437.4px; height: 112.8px; }
+.panel--social  { left: 926.6px; top: 0;       width: 175px;   height: 364.3px; }
+.panel__slogan { position: absolute; left: 25.9px; top: 25.9px; font-size: 61.3px; line-height: 64.8px; font-weight: 700; }
+.panel__logo { position: absolute; left: 25.9px; top: 271.5px; }
+.panel__copy { position: absolute; left: 25.9px; top: 320.0px; font-size: 13.2px; line-height: 19px; white-space: nowrap; }
+.panel__title { position: absolute; left: 25.9px; top: 27.7px; font-size: 30.4px; line-height: 36px; }
+.panel__p { position: absolute; left: 25.9px; font-size: 13.95px; line-height: 19.5px; }
+.panel__p--1 { top: 75.6px; }
+.panel__p--2 { top: 161.1px; }
+.panel--legal a { position: absolute; top: 48.7px; font-size: 13.3px; line-height: 19px; }
+.panel--legal a:first-child { left: 119.2px; }
+.panel--legal a:last-child { left: 228.5px; }
+.panel--social .panel__title { left: 42.2px; top: 26.9px; }
+.social { position: absolute; display: block; }
+.panel--social .social:hover { opacity: 1; }
+.social .icon { transition: transform .25s var(--ease); }
+.social:hover .icon { transform: scale(1.18) rotate(-6deg); }
+.social--ig { left: 65.9px; top: 109.5px; }
+.social--fb { left: 61.6px; top: 196px; }
+.social--x  { left: 70.1px; top: 296.7px; }
+.footer__by { position: absolute; left: calc(50% + 611.8px); top: 799.8px; font-size: 10.1px; line-height: 14px; font-weight: 500; white-space: nowrap; }
+
+/* 8. Анімації */
+.intro { animation: rise .9s var(--ease) var(--d, 0s) both; }
+.hero__btn.intro { animation-fill-mode: backwards; }
+.js .reveal { opacity: 0; translate: 0 36px; transition: opacity .7s var(--ease) var(--d, 0s), translate .7s var(--ease) var(--d, 0s); }
+.js .reveal.is-visible { opacity: 1; translate: 0 0; }
+@keyframes rise  { from { opacity: 0; transform: translateY(32px); } }
+@keyframes pop   { from { opacity: 0; transform: scale(.4) rotate(-14deg); } }
+@keyframes float { to { transform: translateY(-14px) rotate(3deg); } }
+
+/* ---------- Адаптив (мобільної версії в макеті не було) ---------- */
+@media (max-width: 1439px) {
+  .footer__by { left: auto; right: 14px; }
+}
+@media (max-width: 1139px) {
+  .cta { height: auto; padding: 80px 16px 0; }
+  .cta__frame, .cta__box { width: 100%; max-width: 720px; }
+  .cta__bg { object-fit: cover; object-position: 42% center; border-radius: var(--radius); }
+  .qr { left: auto; top: auto; right: 20px; bottom: 20px; }
+  .footer { height: auto; padding: 80px 16px 48px; }
+  .footer__rings { left: 50%; top: 40px; translate: -50% 0; max-width: none; }
+  .footer__grid { position: relative; inset: auto; width: 100%; max-width: 463px; height: auto; margin: 0 auto; display: grid; gap: 20px; }
+  .panel { position: relative; inset: auto; width: auto; height: auto; padding: 26px; }
+  .panel__slogan, .panel__logo, .panel__copy, .panel__title, .panel__p { position: static; }
+  .panel__slogan { font-size: clamp(40px, 12vw, 61px); line-height: 1.06; }
+  .panel__logo { margin: 40px 0 16px; }
+  .panel__copy { white-space: normal; }
+  .panel__p { margin-top: 18px; overflow-wrap: anywhere; }
+  .panel__p br { display: none; }
+  .panel--legal { display: flex; justify-content: center; gap: 28px; }
+  .panel--legal a { position: static; }
+  .panel--social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .panel--social .panel__title { position: static; width: 100%; }
+  .social { position: static; }
+  .footer__by { position: relative; right: auto; top: auto; text-align: right; margin-top: 24px; }
+}
+@media (max-width: 959px) {
+  .features { height: auto; padding: 40px 16px 90px; }
+  .features__title { height: auto; margin-bottom: 40px; font-size: clamp(36px, 8vw, 59px); line-height: 1.1; }
+  .bento { left: 0; grid-template-columns: minmax(0, 420px); grid-template-rows: none; grid-template-areas: none; }
+  .card { grid-area: auto; height: 260px; overflow: hidden; }
+  .card--wallet .card__art, .card--inbox .card__art, .card--reminders .card__art { left: calc(50% - var(--w) * .5px); }
+  .card--custom { height: 545px; }
+  .card--custom .card__art { left: calc(50% - 200px); }
+  .card--schedule, .card--gifts { height: 390px; }
+  .card--schedule .card__art { left: auto; right: -12px; top: -8px; width: min(378px, 104%); }
+  .card--schedule .card__body, .card--gifts .card__body { top: auto; bottom: 74px; }
+  .card--gifts .card__art { left: auto; right: 0; top: 0; }
+
+  .header { height: 76px; }
+  .logo { left: 16px; }
+  .btn--nav { right: 16px; width: 124px; }
+  .nav__link { right: 156px; }
+
+  /* стікери масштабуються разом з екраном */
+  .hero { height: auto; overflow: hidden; }
+  .hero .stage { width: 100%; left: 0; margin: 0; display: flex; flex-direction: column; align-items: center; padding-top: 190px; }
+  .hero .badge, .hero__title, .hero__btn { position: static; }
+  .hero__title { font-size: clamp(52px, 14vw, 71px); line-height: .98; margin-top: 14px; }
+  .hero__btn { flex: none; margin-top: 24px; }
+  .stickers { position: absolute; inset: 0 0 auto; height: 640px; pointer-events: none; }
+  .sticker { left: calc(var(--x) / 1440 * 100%); width: calc(var(--w) * .55px); }
+  .sticker img { width: 100%; }
+  .sticker:nth-child(1) { left: 6%; top: 86px; }
+  .sticker:nth-child(2) { left: -24px; top: 250px; }
+  .sticker:nth-child(3) { left: 2%; top: 500px; }
+  .sticker:nth-child(4) { left: auto; right: 6%; top: 92px; }
+  .sticker:nth-child(5) { left: auto; right: 4%; top: 215px; }
+  .sticker:nth-child(6) { left: auto; right: -14px; top: 290px; }
+  .sticker:nth-child(7) { left: auto; right: 0; top: 500px; }
+  .sticker:nth-child(8) { left: 7%; top: 390px; }
+  .sticker:nth-child(9) { left: auto; right: 2%; top: 400px; }
+  .hero__media { width: 100%; display: flex; justify-content: center; margin-top: 90px; }
+  .hero__phone { position: static; width: min(480px, 118vw); flex: none; }
+  .hero__card { display: none; }
+
+  .cash, .wallet { height: auto; overflow: hidden; }
+  .cash .stage, .wallet .stage { width: 100%; left: 0; margin: 0; }
+  .cash .stage { height: 700px; }
+  .photo { width: calc(var(--w) * .58px); }
+  .photo:nth-child(1) { left: 58%; top: 20px; }
+  .photo:nth-child(2) { left: 6%; top: 40px; }
+  .photo:nth-child(3) { left: auto; right: -30px; top: 130px; }
+  .photo:nth-child(4) { left: -20px; top: 170px; }
+  .photo:nth-child(5) { left: auto; right: 8%; top: 520px; }
+  .photo:nth-child(6) { left: 5%; top: 530px; }
+  .photo:nth-child(7) { left: 44%; top: 600px; }
+  .photo:nth-child(8) { display: none; }
+  .cash__title { top: 220px; font-size: 52px; line-height: 1.05; }
+  .cash__text, .wallet__text { padding-inline: 24px; font-size: 17px; }
+  .cash__text { top: 345px; }
+  .cash__text br, .wallet__text br { display: none; }
+  .wallet .stage { display: flex; flex-direction: column; align-items: center; padding: 100px 0 90px; }
+  .wallet__title, .wallet__text, .wallet__phone { position: static; }
+  .wallet__title { font-size: 52px; line-height: 1.05; margin-bottom: 20px; }
+  .wallet__phone { width: min(372px, 100%); }
+  .wallet__text { max-width: 460px; }
+
+  .cta__box { height: 560px; }
+  .cta__title { left: 24px; top: 28px; font-size: clamp(36px, 10vw, 60px); line-height: 1.06; }
+  .cta__btn { left: 24px; top: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; translate: none; }
+}
+
+/* без горизонтальної прокрутки: декор обрізається по краях екрана */
+.hero, .cash, .wallet, .features { overflow-x: clip; }
+
+/* тінь телефона з hero заходить на наступну секцію */
+.hero { position: relative; z-index: 1; }
+@media (max-width: 959px) {
+  .hero__media { margin-top: 130px; }
+  .sticker:nth-child(9) { right: -26px; top: 360px; }
+  .sticker:nth-child(6) { top: 270px; }
+}
