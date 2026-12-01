@@ -1,9 +1,6 @@
-# Givingli — Figma Mockup Copy
+# Sample Gifts — Figma Mockup Copy
 
-This project is a copy of a Figma mockup of the Givingli website, built for layout practice.
-
-It is not an official Givingli website and is not affiliated with Givingli Inc.
-Brand names, logos and images belong to their respective owners.
+A study copy of a Figma website mockup with a fictional brand. Not a real company, app or store.
 
 ## Features
 
@@ -24,8 +21,8 @@ HTML5, CSS3 and vanilla JavaScript. No frameworks or build step.
 2. Install the **Live Server** extension.
 3. Right-click `index.html` and choose **Open with Live Server**.
 
-Opening `index.html` by double-click will not show the SVG sprite icons,
-because browsers block external sprites for local files.
+Icons used on the page are embedded in `index.html`. The sprite keeps them in one place for reuse.
+External sprite references (`<use>`) work only through a local or web server.
 
 ## Project Structure
 
@@ -51,7 +48,7 @@ because browsers block external sprites for local files.
 </svg>
 ```
 
-- From the mockup: `i-logo`, `i-wordmark`, `i-badge`, `i-instagram`, `i-facebook`, `i-x`
+- Social: `i-instagram`, `i-facebook`, `i-x`
 - Placeholders: `i-arrow`, `i-heart`, `i-mail`, `i-gift`, `i-placeholder`
 
 To add an icon, export it from Figma as SVG and copy its `viewBox` and paths into a new
@@ -61,5 +58,5 @@ To add an icon, export it from Figma as SVG and copy its `viewBox` and paths int
 
 - Social links point to the platform home pages. Replace them with real profile URLs.
 - Some other links are placeholders (`#`).
-- The QR code is taken from the mockup as is.
+- Brand-specific pictures are replaced with simple placeholders.
 - Text inside device mockups and card illustrations is part of the images.
